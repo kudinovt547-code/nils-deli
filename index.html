@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nil's Deli — Сэндвичи на горячей фокачче</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --cream:       #EDE7D0;
+            --cream-light: #F3EEE0;
+            --cream-dark:  #D5CEB8;
+            --green:       #1B4D1B;
+            --green-dark:  #0F2B0F;
+            --crimson:     #8B1414;
+            --warm-black:  #1A1510;
+            --warm-gray:   #7A7060;
+            --wood:        #C09060;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'PT Serif', Georgia, serif;
+            background: var(--cream);
+            color: var(--warm-black);
+            overflow-x: hidden;
+        }
+
+        /* ─── NAV ─── */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 24px 48px;
+            display: flex; align-items: center; justify-content: space-between;
+            transition: background .3s, padding .3s, box-shadow .3s;
+        }
+        nav.scrolled {
+            background: var(--green-dark);
+            padding: 14px 48px;
+            box-shadow: 0 2px 20px rgba(0,0,0,.4);
+        }
+        .nav-logo {
+            height: 46px;
+        }
+        nav.scrolled .nav-logo {
+            filter: drop-shadow(0 1px 4px rgba(0,0,0,.5));
+            opacity: 1;
+        }
+        .nav-links { display: flex; gap: 36px; list-style: none; }
+        .nav-links a {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 500; font-size: 12px;
+            letter-spacing: 2.5px; text-transform: uppercase;
+            color: rgba(255,255,255,.85); text-decoration: none;
+            transition: color .2s;
+        }
+        .nav-links a:hover { color: var(--cream); }
+
+        /* ─── CHECKERBOARD ─── */
+        .checker {
+            height: 14px;
+            background: repeating-conic-gradient(
+                var(--green) 0% 25%,
+                var(--cream) 0% 50%
+            ) 0 0 / 28px 28px;
+        }
+        .checker-red {
+            height: 14px;
+            background: repeating-conic-gradient(
+                var(--crimson) 0% 25%,
+                var(--cream) 0% 50%
+            ) 0 0 / 28px 28px;
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            position: relative;
+            height: 100vh; min-height: 680px;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background: url('images/sandwich3.webp') center 15% / cover no-repeat;
+            filter: brightness(.5) saturate(.85);
+            transform: scale(1.03);
+            transition: transform 8s ease;
+        }
+        .hero:hover .hero-bg { transform: scale(1); }
+        .hero-content {
+            position: relative; z-index: 2;
+            text-align: center; color: #fff;
+            padding: 0 24px;
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .hero-logo {
+            width: 260px; max-width: 55vw;
+            margin-bottom: 36px;
+            filter: drop-shadow(0 2px 12px rgba(0,0,0,.5));
+        }
+        .hero-eyebrow {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 300; font-size: clamp(11px, 1.5vw, 14px);
+            letter-spacing: 5px; text-transform: uppercase;
+            color: rgba(255,255,255,.6);
+            margin-bottom: 8px;
+        }
+        .hero-headline {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(60px, 11vw, 130px);
+            line-height: .95; letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+        .hero-script {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(20px, 3.5vw, 40px);
+            color: rgba(255,255,255,.75);
+            margin-bottom: 52px;
+        }
+        .hero-btn {
+            display: inline-block;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600; font-size: 12px;
+            letter-spacing: 3px; text-transform: uppercase;
+            color: var(--green-dark);
+            background: var(--cream);
+            padding: 16px 44px;
+            text-decoration: none;
+            border: 2px solid var(--cream);
+            transition: background .2s, color .2s;
+        }
+        .hero-btn:hover { background: transparent; color: var(--cream); }
+        .hero-down {
+            position: absolute; bottom: 36px; left: 50%;
+            transform: translateX(-50%);
+            display: flex; flex-direction: column; align-items: center; gap: 6px;
+            color: rgba(255,255,255,.35);
+            font-family: 'Oswald', sans-serif; font-size: 10px;
+            letter-spacing: 3px; text-transform: uppercase;
+            animation: fadeDown 2.5s ease infinite;
+        }
+        .hero-down::after {
+            content: '';
+            width: 1px; height: 48px;
+            background: rgba(255,255,255,.2);
+        }
+        @keyframes fadeDown {
+            0%,100% { opacity: .4; transform: translateX(-50%) translateY(0); }
+            50%      { opacity: .8; transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* ─── ABOUT ─── */
+        .about {
+            padding: 110px 0;
+            background: var(--cream);
+        }
+        .about-inner {
+            max-width: 1200px; margin: 0 auto;
+            padding: 0 48px;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 80px; align-items: center;
+        }
+        .section-label {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 500; font-size: 11px;
+            letter-spacing: 4px; text-transform: uppercase;
+            color: var(--crimson); margin-bottom: 18px;
+        }
+        .about-heading {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700; font-size: clamp(32px, 4vw, 52px);
+            line-height: 1.05; text-transform: uppercase;
+            color: var(--green-dark); margin-bottom: 28px;
+        }
+        .about-body {
+            font-size: 17px; line-height: 1.8;
+            color: #3A3530; margin-bottom: 18px;
+        }
+        .about-quote {
+            font-style: italic; font-size: 15px;
+            color: var(--warm-gray);
+            padding-left: 20px;
+            border-left: 3px solid var(--crimson);
+            margin-top: 32px; line-height: 1.7;
+        }
+        .about-img-wrap { position: relative; }
+        .about-img {
+            width: 100%; aspect-ratio: 3/4;
+            object-fit: cover; display: block;
+        }
+        .about-img-block {
+            position: absolute; bottom: -24px; left: -24px;
+            width: 45%; aspect-ratio: 1;
+            background: var(--green);
+            z-index: -1;
+        }
+
+        /* ─── STATEMENT ─── */
+        .statement {
+            background: var(--green);
+            padding: 90px 40px;
+            text-align: center;
+            position: relative; overflow: hidden;
+        }
+        .statement-ghost {
+            position: absolute;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28vw; color: rgba(255,255,255,.03);
+            top: 50%; left: 50%;
+            transform: translate(-50%,-50%);
+            pointer-events: none; white-space: nowrap;
+        }
+        .statement-script {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(18px,3vw,32px);
+            color: rgba(255,255,255,.55);
+            display: block; margin-bottom: 12px;
+        }
+        .statement-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(52px, 9vw, 108px);
+            line-height: .95; letter-spacing: 3px;
+            color: #fff; margin-bottom: 20px;
+        }
+        .statement-sub {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 300; font-size: clamp(12px,1.8vw,17px);
+            letter-spacing: 5px; text-transform: uppercase;
+            color: rgba(255,255,255,.45);
+        }
+
+        /* ─── PHOTO STRIP ─── */
+        .photo-strip {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            height: 420px;
+            overflow: hidden;
+        }
+        .photo-strip-item {
+            overflow: hidden; position: relative;
+        }
+        .photo-strip-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            filter: saturate(.85);
+            transition: transform .5s ease, filter .5s ease;
+        }
+        .photo-strip-item:hover img {
+            transform: scale(1.07);
+            filter: saturate(1.15);
+        }
+
+        /* ─── MENU ─── */
+        .menu-section {
+            background: var(--cream-light);
+            padding: 110px 0;
+        }
+        .menu-header {
+            text-align: center; margin-bottom: 72px;
+        }
+        .menu-headline {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(56px, 9vw, 96px);
+            letter-spacing: 6px; color: var(--crimson);
+            line-height: 1;
+        }
+        .menu-script {
+            font-family: 'Dancing Script', cursive;
+            font-size: 26px; color: var(--green);
+        }
+        .menu-inner {
+            max-width: 940px; margin: 0 auto;
+            padding: 0 48px;
+        }
+
+        /* Category */
+        .menu-cat { margin-bottom: 60px; }
+        .menu-cat-head {
+            display: flex; align-items: center; gap: 16px;
+            margin-bottom: 24px;
+        }
+        .menu-cat-title {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700; font-size: 26px;
+            letter-spacing: 4px; text-transform: uppercase;
+            color: var(--green-dark);
+            white-space: nowrap;
+        }
+        .menu-cat-badge {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 400; font-size: 12px;
+            letter-spacing: 1px; color: var(--warm-gray);
+            border: 1px solid var(--cream-dark);
+            padding: 3px 10px;
+            white-space: nowrap;
+        }
+        .menu-cat-line {
+            flex: 1; height: 1px;
+            background: var(--cream-dark);
+        }
+
+        /* Items grid — 4-col: [name] [price] [name] [price] */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto;
+            column-gap: 20px;
+        }
+        .menu-grid.one-col { grid-template-columns: 1fr auto; }
+
+        /* each mi-cell = name+desc block, each mi-price sits in its own column */
+        .mi-cell {
+            padding: 13px 0;
+            border-bottom: 1px solid rgba(0,0,0,.07);
+            min-width: 0;
+        }
+        .mi-price {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700; font-size: 16px;
+            color: var(--crimson); white-space: nowrap;
+            padding: 13px 0;
+            border-bottom: 1px solid rgba(0,0,0,.07);
+            align-self: start;
+        }
+        .mi-name {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600; font-size: 14px;
+            letter-spacing: .5px; text-transform: uppercase;
+            color: var(--green-dark);
+        }
+        .mi-desc {
+            font-size: 12px; color: var(--warm-gray);
+            font-style: italic; line-height: 1.4; margin-top: 3px;
+        }
+        /* legacy .mi for simple rows (trio, sides) */
+        .mi {
+            display: flex; justify-content: space-between;
+            align-items: flex-start; gap: 16px;
+            padding: 13px 0;
+            border-bottom: 1px solid rgba(0,0,0,.07);
+        }
+        .mi > div:first-child { flex: 1; min-width: 0; }
+        .mi > .mi-price { border-bottom: none; padding: 0; }
+
+        /* Sandwiches bordered box */
+        .menu-box {
+            border: 3px solid var(--green);
+            padding: 36px 36px 28px;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        .menu-box::before,
+        .menu-box::after {
+            content: '';
+            position: absolute; left: 10px; right: 10px; height: 9px;
+            background: repeating-conic-gradient(
+                var(--green) 0% 25%, var(--cream-light) 0% 50%
+            ) 0 0 / 18px 18px;
+        }
+        .menu-box::before { top: -1px; }
+        .menu-box::after  { bottom: -1px; }
+        .menu-box .menu-cat-title {
+            color: var(--crimson); font-size: 30px; letter-spacing: 6px;
+        }
+
+        /* Three columns */
+        .menu-trio {
+            display: grid; grid-template-columns: repeat(3,1fr);
+            gap: 0;
+            border: 2px solid var(--cream-dark);
+            margin-bottom: 60px;
+        }
+        .menu-trio-col {
+            padding: 28px 28px 24px;
+            border-right: 2px solid var(--cream-dark);
+        }
+        .menu-trio-col:last-child { border-right: none; }
+        .trio-title {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700; font-size: 17px;
+            letter-spacing: 3px; text-transform: uppercase;
+            color: var(--crimson); margin-bottom: 6px;
+        }
+        .trio-title-script {
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700; font-size: 22px;
+            color: var(--green); margin-bottom: 6px; display: block;
+        }
+        .trio-meta {
+            font-family: 'Oswald', sans-serif;
+            font-size: 11px; letter-spacing: 1px;
+            text-transform: uppercase; color: var(--warm-gray);
+            margin-bottom: 16px;
+        }
+        .trio-body {
+            font-style: italic; font-size: 13px;
+            color: var(--warm-gray); line-height: 1.55;
+            margin-bottom: 14px;
+        }
+
+        /* Sides strip */
+        .menu-sides {
+            display: grid; grid-template-columns: repeat(3,1fr);
+            border: 2px solid var(--cream-dark);
+            margin-bottom: 60px;
+        }
+        .menu-sides .mi {
+            padding: 16px 24px;
+            border-bottom: none;
+            border-right: 2px solid var(--cream-dark);
+        }
+        .menu-sides .mi:last-child { border-right: none; }
+
+        /* ─── GALLERY ─── */
+        .gallery {
+            background: var(--green-dark);
+            padding: 90px 0 0;
+        }
+        .gallery-header {
+            text-align: center; padding: 0 40px 56px;
+        }
+        .gallery-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(44px, 8vw, 88px);
+            letter-spacing: 5px; color: var(--cream);
+            line-height: 1;
+        }
+        .gallery-sub {
+            font-family: 'Dancing Script', cursive;
+            font-size: 24px; color: rgba(255,255,255,.45);
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr;
+            grid-template-rows: 370px 330px;
+            gap: 4px;
+        }
+        .g-item { overflow: hidden; position: relative; }
+        .g-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            filter: saturate(.8);
+            transition: transform .5s ease, filter .4s ease;
+        }
+        .g-item:hover img { transform: scale(1.06); filter: saturate(1.1); }
+        .g-item.tall { grid-row: span 2; }
+
+        /* ─── CHEF ─── */
+        .chef {
+            background: var(--green-dark);
+            padding: 110px 0;
+        }
+        .chef-inner {
+            max-width: 1200px; margin: 0 auto;
+            padding: 0 48px;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 80px; align-items: center;
+        }
+        .chef-img-wrap {
+            position: relative;
+        }
+        .chef-photo {
+            width: 100%; aspect-ratio: 3/4;
+            object-fit: cover; object-position: top;
+            display: block;
+        }
+        .chef-photo-placeholder {
+            width: 100%; aspect-ratio: 3/4;
+            background: rgba(255,255,255,.05);
+            border: 1px dashed rgba(255,255,255,.15);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .chef-photo-placeholder span {
+            font-family: 'Oswald', sans-serif;
+            font-size: 11px; letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,.2);
+        }
+        .chef-accent-block {
+            position: absolute; bottom: -24px; right: -24px;
+            width: 45%; aspect-ratio: 1;
+            background: var(--crimson);
+            z-index: -1;
+        }
+        .chef-label {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 500; font-size: 11px;
+            letter-spacing: 4px; text-transform: uppercase;
+            color: var(--crimson); margin-bottom: 18px;
+        }
+        .chef-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(44px, 5.5vw, 72px);
+            letter-spacing: 3px; line-height: 1;
+            color: var(--cream); margin-bottom: 8px;
+        }
+        .chef-role {
+            font-family: 'Dancing Script', cursive;
+            font-size: 22px; color: rgba(255,255,255,.45);
+            display: block; margin-bottom: 32px;
+        }
+        .chef-body {
+            font-size: 17px; line-height: 1.8;
+            color: rgba(255,255,255,.65);
+            margin-bottom: 16px;
+        }
+        .chef-creds {
+            margin-top: 28px;
+            padding-top: 28px;
+            border-top: 1px solid rgba(255,255,255,.1);
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .chef-cred {
+            font-family: 'Oswald', sans-serif;
+            font-size: 12px; letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,.3);
+        }
+        .chef-cred strong {
+            color: rgba(255,255,255,.6);
+            font-weight: 500;
+        }
+
+        /* ─── INFO ─── */
+        .info-section {
+            background: var(--cream);
+            padding: 110px 48px;
+        }
+        .info-inner {
+            max-width: 940px; margin: 0 auto;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+        .info-label {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 500; font-size: 11px;
+            letter-spacing: 4px; text-transform: uppercase;
+            color: var(--crimson); margin-bottom: 24px;
+        }
+        .hours-row {
+            display: flex; justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--cream-dark);
+        }
+        .hours-day {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 500; font-size: 13px;
+            letter-spacing: 1px; text-transform: uppercase;
+        }
+        .hours-time {
+            font-family: 'Oswald', sans-serif;
+            font-size: 13px; color: var(--warm-gray);
+        }
+        .info-text {
+            font-size: 17px; line-height: 1.8;
+            color: #3A3530; margin-bottom: 12px;
+        }
+        .info-accent {
+            font-family: 'Dancing Script', cursive;
+            font-size: 26px; color: var(--green);
+            display: block; margin-top: 28px;
+        }
+        .contact-list {
+            margin-top: 28px;
+            display: flex; flex-direction: column; gap: 12px;
+        }
+        .contact-item {
+            display: flex; align-items: center; gap: 14px;
+        }
+        .contact-icon {
+            width: 36px; height: 36px;
+            background: var(--green);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .contact-icon svg { width: 16px; height: 16px; fill: var(--cream); }
+        .contact-link {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 400; font-size: 15px;
+            letter-spacing: .5px;
+            color: var(--warm-black);
+            text-decoration: none;
+            transition: color .2s;
+        }
+        .contact-link:hover { color: var(--green); }
+        .book-btn {
+            display: inline-block; margin-top: 32px;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600; font-size: 12px;
+            letter-spacing: 3px; text-transform: uppercase;
+            color: var(--cream);
+            background: var(--green);
+            border: 2px solid var(--green);
+            padding: 15px 36px;
+            cursor: pointer;
+            transition: background .2s, color .2s;
+        }
+        .book-btn:hover { background: transparent; color: var(--green); }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: var(--green-dark);
+            padding: 40px 48px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .footer-logo {
+            height: 56px;
+            filter: drop-shadow(0 1px 6px rgba(0,0,0,.4));
+            opacity: 1;
+        }
+        .footer-text {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 300; font-size: 11px;
+            letter-spacing: 2.5px; text-transform: uppercase;
+            color: rgba(255,255,255,.3);
+        }
+
+        /* ─── RESPONSIVE ─── */
+        /* ─── MODAL ─── */
+        .modal-overlay {
+            display: none;
+            position: fixed; inset: 0; z-index: 200;
+            background: rgba(10,20,10,.75);
+            backdrop-filter: blur(4px);
+            align-items: center; justify-content: center;
+            padding: 24px;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal-card {
+            background: var(--green);
+            width: 100%; max-width: 480px;
+            padding: 48px 40px 40px;
+            position: relative;
+            animation: modalIn .25s ease;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .modal-close {
+            position: absolute; top: 16px; right: 20px;
+            background: none; border: none; cursor: pointer;
+            font-family: 'Oswald', sans-serif;
+            font-size: 22px; color: rgba(255,255,255,.4);
+            line-height: 1; transition: color .2s;
+        }
+        .modal-close:hover { color: var(--cream); }
+        .modal-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 42px; letter-spacing: 3px;
+            color: var(--cream); line-height: 1;
+            margin-bottom: 32px;
+        }
+        .modal-script {
+            font-family: 'Dancing Script', cursive;
+            font-size: 20px; color: rgba(255,255,255,.45);
+            display: block; margin-bottom: 6px;
+        }
+        .booking-form {
+            display: flex; flex-direction: column; gap: 14px;
+        }
+        .booking-form-row {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+        }
+        .field-wrap {
+            display: flex; flex-direction: column; gap: 6px;
+        }
+        .field-wrap label {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 500; font-size: 10px;
+            letter-spacing: 3px; text-transform: uppercase;
+            color: rgba(255,255,255,.4);
+        }
+        .field-wrap input,
+        .field-wrap select {
+            background: rgba(255,255,255,.07);
+            border: 1px solid rgba(255,255,255,.16);
+            color: var(--cream);
+            font-family: 'PT Serif', serif;
+            font-size: 15px;
+            padding: 13px 14px;
+            outline: none;
+            transition: border-color .2s, background .2s;
+            -webkit-appearance: none;
+            border-radius: 0;
+            width: 100%;
+        }
+        .field-wrap input::placeholder { color: rgba(255,255,255,.22); }
+        .field-wrap input:focus,
+        .field-wrap select:focus {
+            border-color: rgba(255,255,255,.5);
+            background: rgba(255,255,255,.11);
+        }
+        .field-wrap select option { background: var(--green-dark); color: var(--cream); }
+        .booking-submit {
+            margin-top: 6px;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600; font-size: 12px;
+            letter-spacing: 3px; text-transform: uppercase;
+            color: var(--green-dark);
+            background: var(--cream);
+            border: 2px solid var(--cream);
+            padding: 16px;
+            cursor: pointer;
+            transition: background .2s, color .2s;
+            width: 100%;
+        }
+        .booking-submit:hover { background: transparent; color: var(--cream); }
+        .booking-success {
+            display: none;
+            text-align: center; padding: 32px 0 16px;
+        }
+        .booking-success .success-icon {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 64px; color: var(--cream); line-height: 1;
+        }
+        .booking-success p {
+            font-family: 'Oswald', sans-serif;
+            font-size: 12px; letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,.45);
+            margin-top: 10px;
+        }
+
+        @media (max-width: 900px) {
+            nav { padding: 18px 24px; }
+            nav.scrolled { padding: 12px 24px; }
+            .nav-links { display: none; }
+
+            .about-inner { grid-template-columns: 1fr; gap: 40px; padding: 0 24px; }
+            .about-img-wrap { order: -1; }
+            .about-img { aspect-ratio: 4/3; }
+
+            .photo-strip { grid-template-columns: repeat(2,1fr); height: auto; }
+            .photo-strip-item { height: 220px; }
+
+            .menu-inner { padding: 0 20px; }
+            .menu-grid { grid-template-columns: 1fr auto; }
+            .menu-box { padding: 24px 20px; }
+            .menu-trio { grid-template-columns: 1fr; }
+            .menu-trio-col { border-right: none; border-bottom: 2px solid var(--cream-dark); }
+            .menu-trio-col:last-child { border-bottom: none; }
+            .menu-sides { grid-template-columns: 1fr; }
+            .menu-sides .mi { border-right: none; border-bottom: 1px solid var(--cream-dark); }
+
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 260px 220px 220px;
+            }
+            .g-item.tall { grid-row: span 1; }
+
+            .modal-card { padding: 40px 24px 32px; }
+            .booking-form-row { grid-template-columns: 1fr; gap: 14px; }
+
+            .chef-inner { grid-template-columns: 1fr; gap: 40px; padding: 0 24px; }
+            .chef-img-wrap { order: -1; }
+            .chef-accent-block { display: none; }
+
+            .info-section { padding: 80px 24px; }
+            .info-inner { grid-template-columns: 1fr; gap: 48px; }
+
+            footer { flex-direction: column; gap: 20px; text-align: center; padding: 36px 24px; }
+        }
+
+        @media (max-width: 520px) {
+            .photo-strip { grid-template-columns: 1fr 1fr; }
+            .gallery-grid { grid-template-columns: 1fr; grid-template-rows: none; }
+            .g-item { height: 280px; }
+            .menu-trio { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav id="navbar">
+    <img src="images/logo-transparent.png" alt="Nil's Deli" class="nav-logo">
+    <ul class="nav-links">
+        <li><a href="#about">О нас</a></li>
+        <li><a href="#menu">Меню</a></li>
+        <li><a href="#gallery">Галерея</a></li>
+        <li><a href="#info">Контакты</a></li>
+    </ul>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+        <img src="images/logo-transparent.png" alt="Nil's Deli" class="hero-logo">
+        <p class="hero-eyebrow">Корнер в духе старого Нью-Йорка</p>
+        <h1 class="hero-headline">СЭНДВИЧИ<br>НА ФОКАЧЧЕ</h1>
+        <span class="hero-script">горячие · щедрые · настоящие</span>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;">
+            <a href="#menu" class="hero-btn">Смотреть меню</a>
+            <button class="hero-btn" id="openBooking" style="background:transparent;color:var(--cream);cursor:pointer;font-family:'Oswald',sans-serif;font-weight:600;font-size:12px;letter-spacing:3px;text-transform:uppercase;border:2px solid rgba(255,255,255,.5);padding:16px 44px;transition:background .2s,color .2s;" onmouseover="this.style.background='var(--cream)';this.style.color='var(--green-dark)'" onmouseout="this.style.background='transparent';this.style.color='var(--cream)'">Забронировать</button>
+        </div>
+    </div>
+    <div class="hero-down">scroll</div>
+</section>
+
+<div class="checker"></div>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<section class="about" id="about">
+    <div class="about-inner">
+        <div>
+            <p class="section-label">Наш корнер</p>
+            <h2 class="about-heading">Хлеб из Апулии.<br>Душа из Бронкса.</h2>
+            <p class="about-body">
+                Нью-Йорк научил нас уважать сэндвич. Италия — уважать хлеб.
+                Nil's Deli — это когда два этих мира встречаются на горячей фокачче,
+                которую только что достали из печи.
+            </p>
+            <p class="about-body">
+                Внутри всегда что-то шкворчит, пахнет свежим хлебом и кофе.
+                Садитесь, заказывайте — здесь не торопят.
+            </p>
+        </div>
+        <div class="about-img-wrap">
+            <img src="images/atm2.webp" alt="Интерьер Nil's Deli" class="about-img">
+            <div class="about-img-block"></div>
+        </div>
+    </div>
+</section>
+
+<div class="checker"></div>
+
+<!-- ═══════════ STATEMENT ═══════════ -->
+<section class="statement">
+    <div class="statement-ghost">FOCACCIA</div>
+    <span class="statement-script">хрустящая снаружи, мягкая внутри</span>
+    <h2 class="statement-title">НЕ ЭКОНОМИМ<br>НИ НА ЧЁМ</h2>
+    <p class="statement-sub">начинка до краёв · каждый день · без компромиссов</p>
+</section>
+
+<!-- ═══════════ PHOTO STRIP ═══════════ -->
+<div class="photo-strip">
+    <div class="photo-strip-item"><img src="images/sandwich1.webp" alt="Сэндвичи Nil's Deli"></div>
+    <div class="photo-strip-item"><img src="images/atm1.webp" alt="Интерьер"></div>
+    <div class="photo-strip-item"><img src="images/sandwich4.webp" alt="Сэндвичи с кофе"></div>
+    <div class="photo-strip-item"><img src="images/sandwich2.webp" alt="Пикник с Nil's Deli"></div>
+</div>
+
+<div class="checker-red"></div>
+
+<!-- ═══════════ MENU ═══════════ -->
+<section class="menu-section" id="menu">
+    <div class="menu-header">
+        <h2 class="menu-headline">МЕНЮ</h2>
+        <p class="menu-script">Всё готовится здесь и сейчас</p>
+    </div>
+
+    <div class="menu-inner">
+
+        <!-- BREAKFAST -->
+        <div class="menu-cat">
+            <div class="menu-cat-head">
+                <span class="menu-cat-title">Завтрак</span>
+                <span class="menu-cat-badge">09:00 – 14:00</span>
+                <div class="menu-cat-line"></div>
+            </div>
+            <div class="menu-grid">
+                <div class="mi-cell"><div class="mi-name">С авокадо и яйцом</div></div>
+                <div class="mi-price">490 ₽</div>
+                <div class="mi-cell">
+                    <div class="mi-name">Завтрак Nord</div>
+                    <div class="mi-desc">яйца, прошутто котто, выдержанный твёрдый сыр, сливочное масло, фокачча</div>
+                </div>
+                <div class="mi-price">490 ₽</div>
+                <div class="mi-cell"><div class="mi-name">С хумусом и печёной свёклой</div></div>
+                <div class="mi-price">390 ₽</div>
+                <div class="mi-cell">
+                    <div class="mi-name">Завтрак East</div>
+                    <div class="mi-desc">варёные яйца, овощи, оливки, нут, творожный сыр, фокачча</div>
+                </div>
+                <div class="mi-price">490 ₽</div>
+            </div>
+            <p style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--warm-gray);margin-top:14px;">
+                Также на завтрак — любой из наших сэндвичей
+            </p>
+        </div>
+
+        <!-- SANDWICHES -->
+        <div class="menu-box">
+            <div class="menu-cat-head" style="margin-bottom:28px;">
+                <span class="menu-cat-title" style="color:var(--crimson);font-size:30px;letter-spacing:6px;">Сэндвичи</span>
+                <div class="menu-cat-line"></div>
+            </div>
+            <div class="menu-grid">
+                <div class="mi-cell">
+                    <div class="mi-name">Телятина и чеддер</div>
+                    <div class="mi-desc">сыр чеддер, маринованный огурец, свежий шпинат, халапеньо, перечный соус</div>
+                </div>
+                <div class="mi-price">750 ₽</div>
+                <div class="mi-cell">
+                    <div class="mi-name">Шницель и коул слоу</div>
+                    <div class="mi-desc">куриная отбивная, эмменталь, юдзу, салат коул слоу</div>
+                </div>
+                <div class="mi-price">650 ₽</div>
+                <div class="mi-cell">
+                    <div class="mi-name">Салями и моцарелла</div>
+                    <div class="mi-desc">салями милано / чоризо, сальса верде, моцарелла, оливки, руккола, ялтинский лук</div>
+                </div>
+                <div class="mi-price">750 ₽</div>
+                <div class="mi-cell">
+                    <div class="mi-name">Индейка и капоната</div>
+                    <div class="mi-desc">ветчина из индейки, моцарелла, ромейн, сицилийская капоната, ялтинский лук</div>
+                </div>
+                <div class="mi-price">650 ₽</div>
+                <div class="mi-cell">
+                    <div class="mi-name">Прошутто и страчателла</div>
+                    <div class="mi-desc">свиной окорок, страчателла, руккола, горчичный ранч, ялтинский лук</div>
+                </div>
+                <div class="mi-price">690 ₽</div>
+                <div class="mi-cell">
+                    <div class="mi-name">Цезарь</div>
+                    <div class="mi-desc">запечённая куриная грудка, соус цезарь, ромейн, пармезан</div>
+                </div>
+                <div class="mi-price">650 ₽</div>
+                <div class="mi-cell">
+                    <div class="mi-name">Тунец</div>
+                    <div class="mi-desc">консервированный тунец, ромейн, фасоль, маринованный огурец, горчица</div>
+                </div>
+                <div class="mi-price">590 ₽</div>
+                <div class="mi-cell">
+                    <div class="mi-name">Авокадо и яйцо</div>
+                    <div class="mi-desc">авокадо, варёное яйцо, ромейн, восточные специи, соус тахини</div>
+                </div>
+                <div class="mi-price">590 ₽</div>
+            </div>
+        </div>
+
+        <!-- TRIO: LUNCH / FOCACCIA / SOUP -->
+        <div class="menu-trio">
+            <div class="menu-trio-col">
+                <div class="trio-title">Lunch</div>
+                <p class="trio-meta">ПН – ПТ · 12:00 – 16:00</p>
+                <div class="mi" style="padding:12px 0;">
+                    <div>
+                        <div class="mi-name" style="font-size:13px;">Мини-сэндвич<br>+ чашка бульона</div>
+                    </div>
+                    <div class="mi-price">490 ₽</div>
+                </div>
+            </div>
+            <div class="menu-trio-col">
+                <span class="trio-title-script">Focaccia Pugliese</span>
+                <div class="mi" style="padding:10px 0;">
+                    <div>
+                        <div class="mi-name" style="font-size:13px;">Капоната и салями</div>
+                    </div>
+                    <div class="mi-price">450 ₽</div>
+                </div>
+                <div class="mi" style="padding:10px 0;">
+                    <div>
+                        <div class="mi-name" style="font-size:13px;">Прошутто и страчателла</div>
+                    </div>
+                    <div class="mi-price">490 ₽</div>
+                </div>
+            </div>
+            <div class="menu-trio-col">
+                <span class="trio-title-script" style="font-size:26px;">Soup of the Day</span>
+                <p class="trio-body">Каждый день готовим наш фирменный наваристый суп</p>
+                <div class="mi" style="padding:10px 0;">
+                    <div>
+                        <div class="mi-name" style="font-size:13px;">Суп дня</div>
+                    </div>
+                    <div class="mi-price">490 ₽</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SIDES -->
+        <div class="menu-sides">
+            <div class="mi">
+                <div>
+                    <div class="mi-name">Картофель-фри</div>
+                    <div class="mi-desc">с фирменным соусом</div>
+                </div>
+                <div class="mi-price">290 ₽</div>
+            </div>
+            <div class="mi">
+                <div>
+                    <div class="mi-name">Салат дня</div>
+                    <div class="mi-desc">уточняйте у нас</div>
+                </div>
+                <div class="mi-price">490 ₽</div>
+            </div>
+            <div class="mi">
+                <div>
+                    <div class="mi-name">Фокачча-тост</div>
+                    <div class="mi-desc">с маслом и джемом</div>
+                </div>
+                <div class="mi-price">250 ₽</div>
+            </div>
+        </div>
+
+        <!-- DRINKS -->
+        <div class="menu-cat">
+            <div class="menu-cat-head">
+                <span class="menu-cat-title">Напитки</span>
+                <div class="menu-cat-line"></div>
+            </div>
+            <div class="menu-grid">
+                <div class="mi-cell"><div class="mi-name">Фильтр-кофе</div></div>
+                <div class="mi-price">250 ₽</div>
+                <div class="mi-cell"><div class="mi-name">Горячий бульон</div></div>
+                <div class="mi-price">250 ₽</div>
+                <div class="mi-cell"><div class="mi-name">Морс</div></div>
+                <div class="mi-price">250 ₽</div>
+                <div class="mi-cell"><div class="mi-name">Эспрессо</div></div>
+                <div class="mi-price">200 ₽</div>
+                <div class="mi-cell"><div class="mi-name">Глинтвейн б/а</div></div>
+                <div class="mi-price">250 ₽</div>
+                <div class="mi-cell"><div class="mi-name">Coca-Cola</div></div>
+                <div class="mi-price">250 ₽</div>
+                <div class="mi-cell"><div class="mi-name">Капучино S</div></div>
+                <div class="mi-price">270 ₽</div>
+                <div class="mi-cell"><div class="mi-name">Пиво</div></div>
+                <div class="mi-price">490 ₽</div>
+                <div class="mi-cell"><div class="mi-name">Лимонад</div></div>
+                <div class="mi-price">350 ₽</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<div class="checker"></div>
+
+<!-- ═══════════ GALLERY ═══════════ -->
+<section class="gallery" id="gallery">
+    <div class="gallery-header">
+        <h2 class="gallery-title">ЭТО МЫ</h2>
+        <p class="gallery-sub">и атмосфера, которую не забывают</p>
+    </div>
+    <div class="gallery-grid">
+        <div class="g-item tall">
+            <img src="images/sandwich3.webp" alt="Команда Nil's Deli">
+        </div>
+        <div class="g-item">
+            <img src="images/atm2.webp" alt="Интерьер">
+        </div>
+        <div class="g-item">
+            <img src="images/sandwich1.webp" alt="Сэндвичи">
+        </div>
+        <div class="g-item">
+            <img src="images/atm1.webp" alt="Интерьер с едой">
+        </div>
+        <div class="g-item">
+            <img src="images/sandwich4.webp" alt="Сэндвичи и кофе">
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ CHEF ═══════════ -->
+<section class="chef">
+    <div class="chef-inner">
+        <div class="chef-img-wrap">
+            <img src="images/chef.jpg" class="chef-photo" alt="Игорь Мудрак">
+            <div class="chef-accent-block"></div>
+        </div>
+        <div>
+            <p class="chef-label">За стойкой</p>
+            <h2 class="chef-name">ИГОРЬ<br>МУДРАК</h2>
+            <span class="chef-role">шеф-повар и основатель</span>
+            <p class="chef-body">
+                Свежая фокачча, крутые начинки, костный бульон —
+                и корнер, который он давно хотел сделать сам, без оглядки на чужой бренд.
+            </p>
+            <p class="chef-body">
+                Nil's Deli — это личное. Место, где всё придумано и сделано одним человеком,
+                который знает, каким должен быть хороший сэндвич.
+            </p>
+            <div class="chef-creds">
+                <div class="chef-cred"><strong>Пробки</strong> — управляющий</div>
+                <div class="chef-cred"><strong>Fresa's Group</strong> — генеральный менеджер, открывал Saviv и другие проекты Антонио Фрезы</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="checker"></div>
+
+<!-- ═══════════ INFO ═══════════ -->
+<section class="info-section" id="info">
+    <div class="info-inner">
+        <div>
+            <p class="info-label">Часы работы</p>
+            <div class="hours-row">
+                <span class="hours-day">Завтрак</span>
+                <span class="hours-time">09:00 – 14:00</span>
+            </div>
+            <div class="hours-row">
+                <span class="hours-day">Ланч (Пн – Пт)</span>
+                <span class="hours-time">12:00 – 16:00</span>
+            </div>
+            <div class="hours-row">
+                <span class="hours-day">Весь день</span>
+                <span class="hours-time">09:00 – 22:00</span>
+            </div>
+            <div class="contact-list">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+                    </div>
+                    <a href="tel:+79657671515" class="contact-link">+7 (965) 767-15-15</a>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.25.38-.51 1.07-.78 4.19-1.82 6.98-3.02 8.38-3.61 3.99-1.66 4.82-1.95 5.36-1.96.12 0 .38.03.55.17.14.12.18.28.2.45-.02.07-.02.13-.03.2z"/></svg>
+                    </div>
+                    <a href="https://t.me/nilsdeli" target="_blank" class="contact-link">@nilsdeli</a>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    </div>
+                    <a href="https://yandex.ru/maps/org/nil_s_deli/160422947620/?ll=30.295171%2C59.954304&z=16.83" target="_blank" class="contact-link">Посмотреть на карте</a>
+                </div>
+            </div>
+            <button class="book-btn" id="openBooking2">Забронировать столик</button>
+        </div>
+        <div>
+            <p class="info-label">О корнере</p>
+            <p class="info-text">
+                Закусочная в духе Нью-Йорка, где всё делается руками
+                и ничего не жалеют. Горячая фокачча, плотная начинка,
+                кофе, который хочется заказать ещё раз.
+            </p>
+            <p class="info-text">
+                Приходите на завтрак, задерживайтесь до обеда.
+                Или просто за супом — у окна всегда найдётся место.
+            </p>
+            <span class="info-accent">Ждём вас.</span>
+        </div>
+    </div>
+</section>
+
+<div class="checker"></div>
+
+<!-- ═══════════ BOOKING MODAL ═══════════ -->
+<div class="modal-overlay" id="bookingModal">
+    <div class="modal-card">
+        <button class="modal-close" id="closeBooking">✕</button>
+        <span class="modal-script">зарезервируй место</span>
+        <h2 class="modal-title">СТОЛИК</h2>
+
+        <form class="booking-form" id="bookingForm">
+            <div class="booking-form-row">
+                <div class="field-wrap">
+                    <label>Имя</label>
+                    <input type="text" placeholder="Ваше имя" required>
+                </div>
+                <div class="field-wrap">
+                    <label>Телефон</label>
+                    <input type="tel" placeholder="+7 (___) ___-__-__" required>
+                </div>
+            </div>
+            <div class="booking-form-row">
+                <div class="field-wrap">
+                    <label>Дата</label>
+                    <input type="date" id="bookingDate" required>
+                </div>
+                <div class="field-wrap">
+                    <label>Время</label>
+                    <select required>
+                        <option value="" disabled selected>—</option>
+                        <option>09:00</option><option>09:30</option>
+                        <option>10:00</option><option>10:30</option>
+                        <option>11:00</option><option>11:30</option>
+                        <option>12:00</option><option>12:30</option>
+                        <option>13:00</option><option>13:30</option>
+                        <option>14:00</option><option>14:30</option>
+                        <option>15:00</option><option>15:30</option>
+                        <option>16:00</option><option>16:30</option>
+                        <option>17:00</option><option>17:30</option>
+                        <option>18:00</option><option>18:30</option>
+                        <option>19:00</option><option>19:30</option>
+                        <option>20:00</option><option>20:30</option>
+                        <option>21:00</option><option>21:30</option>
+                    </select>
+                </div>
+            </div>
+            <div class="field-wrap">
+                <label>Количество гостей</label>
+                <select required>
+                    <option value="" disabled selected>Выберите</option>
+                    <option>1 гость</option>
+                    <option>2 гостя</option>
+                    <option>3 гостя</option>
+                    <option>4 гостя</option>
+                    <option>5 гостей</option>
+                    <option>6 гостей</option>
+                    <option>7+ гостей</option>
+                </select>
+            </div>
+            <button type="submit" class="booking-submit">Забронировать</button>
+        </form>
+
+        <div class="booking-success" id="bookingSuccess">
+            <div class="success-icon">✓</div>
+            <p>Ждём вас — свяжемся для подтверждения</p>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+    <img src="images/logo-transparent.png" alt="Nil's Deli" class="footer-logo">
+    <p class="footer-text">Nil's Deli™ Sandwiches</p>
+    <p class="footer-text">© 2026</p>
+</footer>
+
+<script>
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Booking modal
+    const modal = document.getElementById('bookingModal');
+    const openModal = () => {
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    };
+    const closeModal = () => {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+    };
+
+    document.getElementById('openBooking').addEventListener('click', openModal);
+    document.getElementById('openBooking2').addEventListener('click', openModal);
+    document.getElementById('closeBooking').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+    document.getElementById('bookingDate').min = new Date().toISOString().split('T')[0];
+
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        this.style.display = 'none';
+        document.getElementById('bookingSuccess').style.display = 'block';
+    });
+</script>
+</body>
+</html>
